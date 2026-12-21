@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercadinho Bom Preço — Vitrine Online</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Cabeçalho do Mercado -->
+  <header class="header">
+    <div class="container header__content">
+      <div class="header__brand">
+     <img class="header__logo" src="" alt="logo do mercado">
+        <div class="header__info">
+          <span class="badge badge--open" id="status-loja">Aberto agora</span>
+          <h1 class="header__title">Mercadinho Bom Preço</h1>
+          <p class="header__subtitle">Seg a Sáb • 07h às 20h • Entrega rápida no bairro</p>
+        </div>
+      </div>
+
+      <div class="header__actions">
+        <button type="button" class="theme-btn" id="btn-tema" aria-label="Mudar tema">
+          Mudar tema
+        </button>
+
+        <div class="search-box">
+          <label for="busca-produto" class="sr-only">Buscar produto</label>
+          <input
+            type="search"
+            id="busca-produto"
+            class="search-box__input"
+            placeholder="Buscar arroz, leite, carne..."
+            autocomplete="off"
+          />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <!-- Filtro de Categorias -->
+    <nav class="categories" aria-label="Categorias de produtos" id="lista-categorias">
+      <button type="button" class="category-btn is-active" data-category="todos">Todos</button>
+      <button type="button" class="category-btn" data-category="ofertas">Ofertas</button>
+      <button type="button" class="category-btn" data-category="mercearia">Mercearia</button>
+      <button type="button" class="category-btn" data-category="hortifruti">Hortifrúti</button>
+      <button type="button" class="category-btn" data-category="bebidas">Bebidas</button>
+    </nav>
+
+    <!-- Grade de Produtos (pode preencher via JS ou manter exemplos estáticos) -->
+    <section aria-label="Produtos disponíveis">
+      <div class="products-grid" id="grade-produtos">
+        <!-- Exemplo 1: Produto em oferta -->
+        <article class="product-card" data-category="ofertas" data-id="1">
+          <div class="product-card__media">
+            <span class="product-card__tag">Oferta</span>
+            <img
+              src="https://placehold.co/400x280/e8f5e9/1b5e20?text=Arroz+5kg"
+              alt="Pacote de Arroz Branco 5kg"
+              class="product-card__img"
+            />
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">Mercearia</span>
+            <h2 class="product-card__title">Arroz Branco Tipo 1 (5kg)</h2>
+            <p class="product-card__unit">Pacote 5kg</p>
+            <div class="product-card__pricing">
+              <span class="product-card__price-old">R$ 26,90</span>
+              <strong class="product-card__price">R$ 22,50</strong>
+            </div>
+            <div class="product-card__actions">
+              <button type="button" class="qty-btn" data-action="decrease" aria-label="Diminuir quantidade">−</button>
+              <span class="qty-value" data-qty>0</span>
+              <button type="button" class="qty-btn" data-action="increase" aria-label="Aumentar quantidade">+</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Exemplo 2: Produto normal -->
+        <article class="product-card" data-category="hortifruti" data-id="2">
+          <div class="product-card__media">
+            <img
+              src="https://placehold.co/400x280/fff8e1/795548?text=Banana+Prata"
+              alt="Banana Prata"
+              class="product-card__img"
+            />
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">Hortifrúti</span>
+            <h2 class="product-card__title">Banana Prata Selecionada</h2>
+            <p class="product-card__unit">Preço por kg</p>
+            <div class="product-card__pricing">
+              <strong class="product-card__price">R$ 6,49</strong>
+            </div>
+            <div class="product-card__actions">
+              <button type="button" class="qty-btn" data-action="decrease" aria-label="Diminuir quantidade">−</button>
+              <span class="qty-value" data-qty>0</span>
+              <button type="button" class="qty-btn" data-action="increase" aria-label="Aumentar quantidade">+</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Exemplo 3: Bebida -->
+        <article class="product-card" data-category="bebidas" data-id="3">
+          <div class="product-card__media">
+            <img
+              src="https://placehold.co/400x280/e3f2fd/0d47a1?text=Refrigerante+2L"
+              alt="Refrigerante Cola 2L"
+              class="product-card__img"
+            />
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">Bebidas</span>
+            <h2 class="product-card__title">Refrigerante Cola Gelado</h2>
+            <p class="product-card__unit">Garrafa 2L</p>
+            <div class="product-card__pricing">
+              <strong class="product-card__price">R$ 9,90</strong>
+            </div>
+            <div class="product-card__actions">
+              <button type="button" class="qty-btn" data-action="decrease" aria-label="Diminuir quantidade">−</button>
+              <span class="qty-value" data-qty>0</span>
+              <button type="button" class="qty-btn" data-action="increase" aria-label="Aumentar quantidade">+</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Mensagem quando a busca ou filtro não achar nada -->
+      <p class="empty-state" id="estado-vazio" hidden>
+        Nenhum produto encontrado para esse filtro.
+      </p>
+    </section>
+  </main>
+
+  <!-- Barra fixa inferior da Sacola / WhatsApp -->
+  <aside class="cart-bar" id="barra-sacola" aria-label="Resumo do pedido">
+    <div class="container cart-bar__content">
+      <div class="cart-bar__summary">
+        <span class="cart-bar__items" id="qtd-itens-sacola">0 itens</span>
+        <strong class="cart-bar__total" id="total-sacola">R$ 0,00</strong>
+      </div>
+      <button type="button" class="whatsapp-btn" id="btn-enviar-whatsapp">
+        Pedir no WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
