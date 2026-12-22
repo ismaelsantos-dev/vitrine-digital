@@ -31,6 +31,29 @@
         <h2 class="card__titulo">Endereço e Funcionamento</h2>
 
         <div class="campo">
+          <label for="input-logo-loja">Logo da loja</label>
+          <input
+            type="file"
+            id="input-logo-loja"
+            name="logoLoja"
+            accept="image/*"
+          />
+          <small class="campo__ajuda">PNG, JPG ou WEBP para identificar a loja no catálogo.</small>
+        </div>
+
+        <div class="campo">
+          <label for="input-whatsapp-loja">WhatsApp da loja (com DDD)</label>
+          <input
+            type="tel"
+            id="input-whatsapp-loja"
+            name="whatsappLoja"
+            inputmode="tel"
+            placeholder="Ex.: 88999999999"
+          />
+          <small class="campo__ajuda">Usado para enviar a lista do cliente direto no WhatsApp.</small>
+        </div>
+
+        <div class="campo">
           <label for="input-endereco">Endereço completo</label>
           <input
             type="text"
@@ -298,6 +321,12 @@ img {
   color: var(--ink);
 }
 
+.campo__ajuda {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
 .campo input,
 .campo select {
   width: 100%;
@@ -328,6 +357,27 @@ img {
   padding: 8px 10px;
   font-size: 0.84rem;
   background: var(--surface-soft);
+  border-style: dashed;
+  cursor: pointer;
+}
+
+.campo input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 6px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.campo input[type="file"]::file-selector-button:hover {
+  background: var(--accent);
+  color: #ffffff;
 }
 
 .campo-duplo {
@@ -522,7 +572,8 @@ img {
   }
 }
       </style>
-      <script src="back.js"></script>
+      <script src="code/tema.js"></script>
+      <script src="code/envio.js"></script>
     </div>
   </main>
 </body>

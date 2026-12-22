@@ -51,17 +51,24 @@ body.tema .topo{
 }
 body.tema .btn-secundario{
   transition: transform 0.3s ease;
-  color: red;
+  color: white;
 }
 body.tema .btn-secundario:hover{
-  transform: scale(1.20);
+  transform: scale(1.1);
   
 }
 .btn-secundario{
   text-decoration: none;
+  display: inline-block;
+  padding: 4px 14px;
+  background: #2563eb;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+
 }
 .btn-secundario:hover{
-  transform: scale(1.20);
+  transform: scale(1.1);
    transition: transform 0.3s ease;
   
 }
