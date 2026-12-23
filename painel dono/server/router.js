@@ -1,0 +1,1 @@
+// aqui vamos intalar todas o que precisamos aqui e so chamar esta pasta nas outras pastas para polpar codigos //
